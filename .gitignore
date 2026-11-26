@@ -1,3 +1,4 @@
+.emacs.d/*.png
 .emacs.d/eglot-java-eclipse-jdt-cache/
 .emacs.d/share/
 .emacs.d/.cache/

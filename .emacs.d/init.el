@@ -51,8 +51,9 @@
 		nerd-icons-corfu nerd-icons-dired nyan-mode orderless
 		org-modern pdf-tools persp-mode plantuml-mode pug-mode
 		pyvenv skeletor smartparens somafm spinner treemacs
-		treemacs-nerd-icons vertico vterm window-divider yaml
-		yaml-mode yasnippet-snippets yeetube zoom-window))
+		treemacs-nerd-icons vertico vterm window-divider
+		yafolding yaml yaml-mode yasnippet-snippets yeetube
+		zoom-window))
  '(safe-local-variable-values
    '((eval setenv "openout_any" "a")
      (eval setenv "PLANTUML_JAR" "/usr/share/java/plantuml.jar")
@@ -161,7 +162,8 @@
 
 ;;;; ** Fonts
 ;;;; *** Font and size
-(setq mi-font "Iosevka Nerd Font")
+;(setq mi-font "Iosevka Nerd Font")
+(setq mi-font "JetBrains Mono")
 (setq mi-font-sans "Adwaita Sans")
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
@@ -175,8 +177,8 @@
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
 (when (find-font (font-spec :name mi-font))
-  (set-face-attribute 'default nil :font mi-font :height 110)
-  (set-face-attribute 'fixed-pitch nil :font mi-font :height 110))
+  (set-face-attribute 'default nil :font mi-font :height 100)
+  (set-face-attribute 'fixed-pitch nil :font mi-font :height 100))
 
 (when (find-font (font-spec :name mi-font-sans))
   (set-face-attribute 'variable-pitch nil :family mi-font-sans :height 100))
@@ -260,6 +262,9 @@
                           "<:<" ";;;" ))
   (global-ligature-mode t))
 
+
+;;;; *** Cursor
+(setq-default cursor-type 'bar)
 
 ;;;; *** Icons
 (use-package nerd-icons
@@ -820,6 +825,14 @@
   (corfu-popupinfo-delay 0.5))
 
 
+;;;; * Folding code collapse
+(unless (package-installed-p 'yafolding)
+  (package-refresh-contents)
+  (package-install 'yafolding))
+
+(add-hook 'prog-mode-hook #'yafolding-mode)
+
+
 ;;;; * Terminals Console
 (add-hook 'shell-mode-hook (lambda () (corfu-mode -1)))
 (add-hook 'eshell-mode-hook (lambda () (corfu-mode -1)))
@@ -857,7 +870,6 @@
 ;;   :ensure t					  ;;
 ;;   :mode "\\.kdl\\'")				  ;;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
-
 
 ;;;; ** JSON
 (use-package json-mode
@@ -1033,7 +1045,9 @@
   :bind (:map ada-mode-map
               ("C-c C-c" . nil))
   :init
-  (setq ada-xref-backend 'eglot)  
+  (setq ada-xref-backend 'eglot)
+  (setq-default ada-face-backend 'none)
+  (setq-default ada-indent-backend 'none)
   :config
   (with-eval-after-load 'wisi
     (remove-hook 'project-find-functions #'wisi-prj-find-dominating-cached)
